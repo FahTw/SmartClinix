@@ -269,13 +269,6 @@ go run main.go
 
 ---
 
-## API Testing
-
-A ready-to-use HTTP test suite is available in `backend/testing/api-test.http`.
-Open it in VS Code with the **REST Client** extension to test all endpoints across Auth, Patient, Appointment, and Medical Records services, including verifying that creating an appointment automatically produces a medical record via RabbitMQ.
-
----
-
 ## Monitoring & Dashboards
 
 Once Docker Compose is running:
@@ -288,14 +281,4 @@ Once Docker Compose is running:
 - **cAdvisor**: [http://localhost:8088](http://localhost:8088)
 
 ---
-
-## Security Notes
-
-Database connection security practices are documented in `backend/SECURITY.md`:
-- Credentials are configured via environment variables rather than hardcoded in source code.
-- GORM prepared statements (`PrepareStmt: true`) are enabled to help prevent SQL injection.
-- Database connection pools (`MaxIdleConns`, `MaxOpenConns`, `ConnMaxLifetime`) are configured on PostgreSQL connections.
-- Passwords are hashed using `bcrypt` and sessions use signed JWT tokens.
-
-> **Note for Production**: Default credentials in `backend/docker-compose.yml` (database passwords, `JWT_SECRET`, RabbitMQ `guest/guest`, Grafana `admin/admin`), `DB_SSLMODE=disable`, and permissive CORS (`AllowOrigins: ["*"]`) are intended for local development only. Replace secrets, restrict CORS origins, and enable TLS (`sslmode=require`) before deploying to production.
 
